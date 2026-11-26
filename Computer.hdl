@@ -1,0 +1,13 @@
+// Computer.hdl - Capstone Project
+// Student: Anant Kumar | Roll No: 2501730189
+// Course: ETCCNT301 | K.R. Mangalam University
+
+CHIP Computer {
+    IN reset;
+
+    PARTS:
+    ROM32K(address=pc, out=instruction);
+    CPU(inM=memOut, instruction=instruction, reset=reset, outM=outM, 
+        writeM=writeM, addressM=addressM, pc=pc);
+    Memory(in=outM, load=writeM, address=addressM, out=memOut);
+}
